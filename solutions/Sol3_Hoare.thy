@@ -18,9 +18,7 @@ lemma checksum: "VARS (i::nat) (s::nat)
   INV {i \<le> length xs \<and> s = sum_list (take i xs)}
   DO s := s + xs ! i; i := i + 1 OD
   {s = sum_list xs}"
-  apply vcg
-    apply (auto simp: take_Suc_conv_app_nth)
-  done
+  by (vcg, auto simp: take_Suc_conv_app_nth)
 
 
 
@@ -36,9 +34,7 @@ lemma ct_compare: "VARS (i::nat) (diff::bool)
   INV {i \<le> length a \<and> length a = length b \<and> diff = (take i a \<noteq> take i b)}
   DO diff := (diff \<or> a ! i \<noteq> b ! i); i := i + 1 OD
   {diff = (a \<noteq> b)}"
-  apply vcg
-    apply (auto simp: take_Suc_conv_app_nth)
-  done
+  by (vcg, auto simp: take_Suc_conv_app_nth)
 
 
 
@@ -54,9 +50,7 @@ lemma early_exit: "VARS (i::nat) (diff::bool)
   INV {i \<le> length a \<and> length a = length b \<and> diff = (take i a \<noteq> take i b)}
   DO diff := (a ! i \<noteq> b ! i); i := i + 1 OD
   {diff = (a \<noteq> b)}"
-  apply vcg
-    apply (auto simp: take_Suc_conv_app_nth)
-  done
+  by (vcg, auto simp: take_Suc_conv_app_nth)
 
 text \<open>Functional correctness does not distinguish the two loops. The
   running time of the second one depends on the data: a timing side
@@ -76,9 +70,7 @@ lemma ct_compare_time: "VARS (i::nat) (diff::bool) (t::nat)
   INV {i \<le> length a \<and> length a = length b \<and> diff = (take i a \<noteq> take i b) \<and> t = i}
   DO diff := (diff \<or> a ! i \<noteq> b ! i); i := i + 1; t := t + 1 OD
   {diff = (a \<noteq> b) \<and> t = length a}"
-  apply vcg
-    apply (auto simp: take_Suc_conv_app_nth)
-  done
+  by (vcg, auto simp: take_Suc_conv_app_nth)
 
 text \<open>With early exit, the time reveals where the first mismatch is: if
   the inputs differ, then they agree on the first \<open>t - 1\<close> positions and
@@ -94,8 +86,6 @@ lemma early_exit_time: "VARS (i::nat) (diff::bool) (t::nat)
         else take i a = take i b)}
   DO diff := (a ! i \<noteq> b ! i); i := i + 1; t := t + 1 OD
   {diff \<longrightarrow> take (t - 1) a = take (t - 1) b \<and> a ! (t - 1) \<noteq> b ! (t - 1)}"
-  apply vcg
-    apply (auto simp: take_Suc_conv_app_nth)
-  done
+  by (vcg, auto simp: take_Suc_conv_app_nth)
 
 end
