@@ -1,0 +1,3 @@
+session Agent_Demo = HOL +
+  sessions "HOL-Library"
+  theories CT_Compare
